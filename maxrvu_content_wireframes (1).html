@@ -1,0 +1,493 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:16px 16px 0}
+.tab{padding:6px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:12px;cursor:pointer;background:transparent;color:var(--color-text-secondary);transition:all .15s;white-space:nowrap}
+.tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary);font-weight:500}
+.panel{display:none;padding:16px}
+.panel.active{display:block}
+
+.wf{display:flex;flex-direction:column;gap:8px;max-width:720px}
+.section-block{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden}
+.section-block.optional{border-style:dashed;opacity:.85}
+.sb-head{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.sb-label{font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-secondary)}
+.opt-tag{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--color-background-warning);color:var(--color-text-warning);border:0.5px solid var(--color-border-warning);white-space:nowrap}
+.cta-tag{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--color-background-success);color:var(--color-text-success);border:0.5px solid var(--color-border-success);white-space:nowrap}
+.sb-body{padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.ph{display:flex;align-items:flex-start;gap:8px}
+.ph-key{font-size:11px;font-weight:500;color:var(--color-text-secondary);min-width:110px;flex-shrink:0;padding-top:1px}
+.ph-val{font-size:12px;color:var(--color-text-tertiary);font-family:var(--font-mono);background:var(--color-background-tertiary);padding:2px 8px;border-radius:4px;flex:1}
+.note{font-size:11px;color:var(--color-text-tertiary);border-left:2px solid var(--color-border-secondary);padding-left:8px;margin-top:2px;border-radius:0}
+.divider-label{font-size:11px;color:var(--color-text-tertiary);text-align:center;padding:4px 0;border-top:0.5px dashed var(--color-border-tertiary);margin-top:4px}
+
+.sub-block{background:var(--color-background-tertiary);border-radius:var(--border-radius-md);padding:8px 12px;margin-top:4px}
+.sub-label{font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:4px}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+
+.heading-strip{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 12px;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between}
+.hs-text{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.hs-sub{font-size:11px;color:var(--color-text-secondary)}
+</style>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('persona')">1. Persona page</button>
+  <button class="tab" onclick="show('solution')">2. Solution page</button>
+  <button class="tab" onclick="show('specialty')">3. Specialty page</button>
+  <button class="tab" onclick="show('blog')">4. Blog page</button>
+  <button class="tab" onclick="show('about')">5. About + Careers</button>
+</div>
+
+<!-- ══ PERSONA ══ -->
+<div id="panel-persona" class="panel active">
+<div class="wf">
+
+  <div class="heading-strip">
+    <span class="hs-text">Persona page template</span>
+    <span class="hs-sub">Works for: Billers/Coders · Admin Mgmt · Admin Technical · Providers</span>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Header banner</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Eyebrow</span><span class="ph-val">[Persona label — e.g. "For Billers & Coders"]</span></div>
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[Role-specific value headline — 1 line]</span></div>
+      <div class="ph"><span class="ph-key">Subtext</span><span class="ph-val">[1–2 sentence description of who this page is for]</span></div>
+      <div class="ph"><span class="ph-key">Primary CTA</span><span class="ph-val">[Sign Up / Request Demo]</span></div>
+      <div class="ph"><span class="ph-key">Secondary CTA</span><span class="ph-val">[Watch Overview / Learn More]</span></div>
+      <div class="ph"><span class="ph-key">Hero image</span><span class="ph-val">[Persona-relevant illustration or photo]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Pain points</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Section headline</span><span class="ph-val">[e.g. "Sound familiar?"]</span></div>
+      <div class="row3">
+        <div class="sub-block"><div class="sub-label">Pain 1</div><div class="ph-val" style="background:transparent;padding:0;font-size:12px;color:var(--color-text-tertiary)">[Pain point title] · [1-line description]</div></div>
+        <div class="sub-block"><div class="sub-label">Pain 2</div><div class="ph-val" style="background:transparent;padding:0;font-size:12px;color:var(--color-text-tertiary)">[Pain point title] · [1-line description]</div></div>
+        <div class="sub-block"><div class="sub-label">Pain 3</div><div class="ph-val" style="background:transparent;padding:0;font-size:12px;color:var(--color-text-tertiary)">[Pain point title] · [1-line description]</div></div>
+      </div>
+      <div class="note">3 pain points per persona. Each maps directly to a "How we help" item below.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">How we help</span><span class="hs-sub" style="font-size:10px">Mapped 1:1 to pain points</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Section headline</span><span class="ph-val">[e.g. "Here's how maxRVU fixes that"]</span></div>
+      <div class="row3">
+        <div class="sub-block"><div class="sub-label">Solution to Pain 1</div><div class="ph-val" style="background:transparent;padding:0;font-size:12px;color:var(--color-text-tertiary)">[Solution title] · [1-line how]</div></div>
+        <div class="sub-block"><div class="sub-label">Solution to Pain 2</div><div class="ph-val" style="background:transparent;padding:0;font-size:12px;color:var(--color-text-tertiary)">[Solution title] · [1-line how]</div></div>
+        <div class="sub-block"><div class="sub-label">Solution to Pain 3</div><div class="ph-val" style="background:transparent;padding:0;font-size:12px;color:var(--color-text-tertiary)">[Solution title] · [1-line how]</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Key benefits</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Benefit 1</span><span class="ph-val">[Outcome-focused bullet — start with a verb]</span></div>
+      <div class="ph"><span class="ph-key">Benefit 2</span><span class="ph-val">[Outcome-focused bullet — start with a verb]</span></div>
+      <div class="ph"><span class="ph-key">Benefit 3</span><span class="ph-val">[Outcome-focused bullet — start with a verb]</span></div>
+      <div class="ph"><span class="ph-key">Benefit 4</span><span class="ph-val">[Outcome-focused bullet — start with a verb]</span></div>
+      <div class="ph"><span class="ph-key">Benefit 5</span><span class="ph-val">[Optional — add if genuinely distinct]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Product tie-ins</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Section headline</span><span class="ph-val">[e.g. "Tools built for your workflow"]</span></div>
+      <div class="ph"><span class="ph-key">Product 1</span><span class="ph-val">[Product name] · [1-line relevance to this persona] → [link]</span></div>
+      <div class="ph"><span class="ph-key">Product 2</span><span class="ph-val">[Product name] · [1-line relevance to this persona] → [link]</span></div>
+      <div class="ph"><span class="ph-key">Product 3</span><span class="ph-val">[Product name] · [1-line relevance to this persona] → [link]</span></div>
+      <div class="note">Link each product tile to the relevant Solution page.</div>
+    </div>
+  </div>
+
+  <div class="section-block optional">
+    <div class="sb-head"><span class="sb-label">Social proof</span><span class="opt-tag">Optional</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Quote</span><span class="ph-val">"[Testimonial quote — 1–2 sentences]"</span></div>
+      <div class="ph"><span class="ph-key">Attribution</span><span class="ph-val">[Name, Title, Practice/Organization]</span></div>
+      <div class="ph"><span class="ph-key">Stat (optional)</span><span class="ph-val">[X% improvement in Y] · [Source or context]</span></div>
+      <div class="note">Use when a verified testimonial is available. Skip if unverified.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">CTA</span><span class="cta-tag">Conversion</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[Persona-specific closing hook — 1 line]</span></div>
+      <div class="ph"><span class="ph-key">Subtext</span><span class="ph-val">[1-sentence reassurance or value reinforcement]</span></div>
+      <div class="ph"><span class="ph-key">Primary CTA</span><span class="ph-val">[Sign Up / Request Demo]</span></div>
+      <div class="ph"><span class="ph-key">Secondary CTA</span><span class="ph-val">[Contact Us]</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SOLUTION ══ -->
+<div id="panel-solution" class="panel">
+<div class="wf">
+
+  <div class="heading-strip">
+    <span class="hs-text">Solution / product page template</span>
+    <span class="hs-sub">Base + optional sections depending on product type</span>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Header banner</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Eyebrow</span><span class="ph-val">[Product category — e.g. "Charge Capture"]</span></div>
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[Product value headline — outcome-first, 1 line]</span></div>
+      <div class="ph"><span class="ph-key">Subtext</span><span class="ph-val">[1–2 sentence product description — what it does + for whom]</span></div>
+      <div class="ph"><span class="ph-key">Primary CTA</span><span class="ph-val">[Sign Up / Request Demo]</span></div>
+      <div class="ph"><span class="ph-key">Hero image</span><span class="ph-val">[Product screenshot or illustration]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">What it is</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Description</span><span class="ph-val">[2–3 sentence plain-language product summary. No jargon.]</span></div>
+      <div class="ph"><span class="ph-key">Who it's for</span><span class="ph-val">[Persona 1] · [Persona 2] → links to Persona pages</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Key features</span></div>
+    <div class="sb-body">
+      <div class="row3">
+        <div class="sub-block"><div class="sub-label">Feature 1</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Feature name]<br>[1-line description]</div></div>
+        <div class="sub-block"><div class="sub-label">Feature 2</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Feature name]<br>[1-line description]</div></div>
+        <div class="sub-block"><div class="sub-label">Feature 3</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Feature name]<br>[1-line description]</div></div>
+        <div class="sub-block"><div class="sub-label">Feature 4</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Feature name]<br>[1-line description]</div></div>
+        <div class="sub-block"><div class="sub-label">Feature 5</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Feature name]<br>[1-line description]</div></div>
+        <div class="sub-block"><div class="sub-label">Feature 6</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Feature name]<br>[1-line description]</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">How it works</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Section headline</span><span class="ph-val">[e.g. "Set up in minutes. See results immediately."]</span></div>
+      <div class="ph"><span class="ph-key">Step 1</span><span class="ph-val">[Step label] · [1-line description]</span></div>
+      <div class="ph"><span class="ph-key">Step 2</span><span class="ph-val">[Step label] · [1-line description]</span></div>
+      <div class="ph"><span class="ph-key">Step 3</span><span class="ph-val">[Step label] · [1-line description]</span></div>
+      <div class="ph"><span class="ph-key">Step 4</span><span class="ph-val">[Step label — optional] · [1-line description]</span></div>
+      <div class="note">Use 3–4 steps max. Can be a numbered flow or icon+label grid.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Key benefits / outcomes</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Benefit 1</span><span class="ph-val">[Outcome statement — quantified where possible]</span></div>
+      <div class="ph"><span class="ph-key">Benefit 2</span><span class="ph-val">[Outcome statement — quantified where possible]</span></div>
+      <div class="ph"><span class="ph-key">Benefit 3</span><span class="ph-val">[Outcome statement — quantified where possible]</span></div>
+      <div class="ph"><span class="ph-key">Benefit 4</span><span class="ph-val">[Outcome statement — quantified where possible]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Differentiators</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Diff 1</span><span class="ph-val">[What makes this different from the competition — 1 line]</span></div>
+      <div class="ph"><span class="ph-key">Diff 2</span><span class="ph-val">[What makes this different from the competition — 1 line]</span></div>
+      <div class="ph"><span class="ph-key">Diff 3</span><span class="ph-val">[What makes this different from the competition — 1 line]</span></div>
+    </div>
+  </div>
+
+  <div class="divider-label">— Optional sections (use based on product type) —</div>
+
+  <div class="section-block optional">
+    <div class="sb-head"><span class="sb-label">Metrics / stats</span><span class="opt-tag">Data-heavy products (e.g. Charge Capture)</span></div>
+    <div class="sb-body">
+      <div class="row3">
+        <div class="sub-block"><div class="sub-label">Stat 1</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Number / %] · [What it measures]</div></div>
+        <div class="sub-block"><div class="sub-label">Stat 2</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Number / %] · [What it measures]</div></div>
+        <div class="sub-block"><div class="sub-label">Stat 3</div><div style="font-size:11px;color:var(--color-text-tertiary)">[Number / %] · [What it measures]</div></div>
+      </div>
+      <div class="note">Only use verified, owned data. Avoid industry-generic stats.</div>
+    </div>
+  </div>
+
+  <div class="section-block optional">
+    <div class="sb-head"><span class="sb-label">Testimonials</span><span class="opt-tag">Service-based products (e.g. maxAssist, maxScribe)</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Quote</span><span class="ph-val">"[Testimonial — 1–2 sentences]"</span></div>
+      <div class="ph"><span class="ph-key">Attribution</span><span class="ph-val">[Name, Title, Organization]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block optional">
+    <div class="sb-head"><span class="sb-label">Integrations / technical details</span><span class="opt-tag">Interface / Secure Messaging / Technical tools</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Compatible with</span><span class="ph-val">[EHR / system list — logo grid or text list]</span></div>
+      <div class="ph"><span class="ph-key">Compliance</span><span class="ph-val">[HIPAA, SOC2, etc.] · [Certification badges]</span></div>
+      <div class="ph"><span class="ph-key">API / specs</span><span class="ph-val">[Link to technical documentation or spec sheet]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">CTA</span><span class="cta-tag">Conversion</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[Product-specific closing hook]</span></div>
+      <div class="ph"><span class="ph-key">Subtext</span><span class="ph-val">[1-sentence reassurance]</span></div>
+      <div class="ph"><span class="ph-key">Primary CTA</span><span class="ph-val">[Sign Up / Request Demo]</span></div>
+      <div class="ph"><span class="ph-key">Secondary CTA</span><span class="ph-val">[Contact Us / Learn More]</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SPECIALTY ══ -->
+<div id="panel-specialty" class="panel">
+<div class="wf">
+
+  <div class="heading-strip">
+    <span class="hs-text">Specialty page template</span>
+    <span class="hs-sub">One template · swap content for all 20 specialties</span>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Header banner</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Eyebrow</span><span class="ph-val">[Specialty name — e.g. "Cardiology"]</span></div>
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[Specialty-specific value headline — 1 line]</span></div>
+      <div class="ph"><span class="ph-key">Subtext</span><span class="ph-val">[1–2 sentences: what maxRVU does for this specialty]</span></div>
+      <div class="ph"><span class="ph-key">Primary CTA</span><span class="ph-val">[Sign Up / Request Demo]</span></div>
+      <div class="ph"><span class="ph-key">Hero image</span><span class="ph-val">[Specialty-relevant clinical image or illustration]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Specialty overview</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Overview</span><span class="ph-val">[2–3 sentences on how this specialty operates + billing complexity]</span></div>
+      <div class="note">Keep clinical — speak their language, not ours.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Key challenges</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Section headline</span><span class="ph-val">[e.g. "Challenges unique to [Specialty]"]</span></div>
+      <div class="ph"><span class="ph-key">Challenge 1</span><span class="ph-val">[Challenge title] · [1-line description]</span></div>
+      <div class="ph"><span class="ph-key">Challenge 2</span><span class="ph-val">[Challenge title] · [1-line description]</span></div>
+      <div class="ph"><span class="ph-key">Challenge 3</span><span class="ph-val">[Challenge title] · [1-line description]</span></div>
+      <div class="note">3 challenges per specialty. Must be specific — not generic healthcare problems.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">How we solve them</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Section headline</span><span class="ph-val">[e.g. "maxRVU built for [Specialty] workflows"]</span></div>
+      <div class="ph"><span class="ph-key">Solution to C1</span><span class="ph-val">[How maxRVU addresses Challenge 1 — 1–2 lines]</span></div>
+      <div class="ph"><span class="ph-key">Solution to C2</span><span class="ph-val">[How maxRVU addresses Challenge 2 — 1–2 lines]</span></div>
+      <div class="ph"><span class="ph-key">Solution to C3</span><span class="ph-val">[How maxRVU addresses Challenge 3 — 1–2 lines]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Relevant products / solutions</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Product 1</span><span class="ph-val">[Product name] · [Why it matters for this specialty] → [link]</span></div>
+      <div class="ph"><span class="ph-key">Product 2</span><span class="ph-val">[Product name] · [Why it matters for this specialty] → [link]</span></div>
+      <div class="ph"><span class="ph-key">Product 3</span><span class="ph-val">[Product name — optional] · [Why it matters] → [link]</span></div>
+      <div class="note">Only include products that are genuinely relevant. Don't list all 6 every time.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Outcomes / benefits</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Outcome 1</span><span class="ph-val">[Specialty-specific outcome — quantified if possible]</span></div>
+      <div class="ph"><span class="ph-key">Outcome 2</span><span class="ph-val">[Specialty-specific outcome — quantified if possible]</span></div>
+      <div class="ph"><span class="ph-key">Outcome 3</span><span class="ph-val">[Specialty-specific outcome — quantified if possible]</span></div>
+      <div class="ph"><span class="ph-key">Testimonial</span><span class="ph-val">[Optional — "[Quote]" — [Name, Specialty, Practice]]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">CTA</span><span class="cta-tag">Conversion</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[e.g. "Built for [Specialty]. Ready when you are."]</span></div>
+      <div class="ph"><span class="ph-key">Primary CTA</span><span class="ph-val">[Sign Up / Request Demo]</span></div>
+      <div class="ph"><span class="ph-key">Secondary CTA</span><span class="ph-val">[Contact Us]</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ BLOG ══ -->
+<div id="panel-blog" class="panel">
+<div class="wf">
+
+  <div class="heading-strip">
+    <span class="hs-text">Blog page template</span>
+    <span class="hs-sub">Minimal — applies to all 63+ posts</span>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Post header</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Category tag</span><span class="ph-val">[Category — e.g. "Charge Capture" / "Virtual Scribe"]</span></div>
+      <div class="ph"><span class="ph-key">Title</span><span class="ph-val">[Post title — H1]</span></div>
+      <div class="ph"><span class="ph-key">Author</span><span class="ph-val">[Author name] · [Date published]</span></div>
+      <div class="ph"><span class="ph-key">Read time</span><span class="ph-val">[X min read]</span></div>
+      <div class="ph"><span class="ph-key">Featured image</span><span class="ph-val">[Hero image — 16:9 ratio]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Content body</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Intro paragraph</span><span class="ph-val">[Hook — sets up the problem or question. 2–3 sentences.]</span></div>
+      <div class="ph"><span class="ph-key">Body</span><span class="ph-val">[H2 sections with supporting paragraphs. Use bullet lists sparingly.]</span></div>
+      <div class="ph"><span class="ph-key">In-content CTA</span><span class="ph-val">[Inline CTA block mid-article — "See how maxRVU handles [topic]" → link]</span></div>
+      <div class="ph"><span class="ph-key">Conclusion</span><span class="ph-val">[Summary + transition to CTA. 2–3 sentences.]</span></div>
+      <div class="note">Target 800–1,200 words. Each post should link to 1–2 relevant Solution or Specialty pages internally.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Related posts</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Post 1</span><span class="ph-val">[Title] · [Category] · [Date]</span></div>
+      <div class="ph"><span class="ph-key">Post 2</span><span class="ph-val">[Title] · [Category] · [Date]</span></div>
+      <div class="ph"><span class="ph-key">Post 3</span><span class="ph-val">[Title] · [Category] · [Date]</span></div>
+      <div class="note">Show 3 posts. Auto-populate by matching category tag.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">CTA</span><span class="cta-tag">Conversion</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[Topic-related hook tied to post content]</span></div>
+      <div class="ph"><span class="ph-key">Subtext</span><span class="ph-val">[1-sentence pitch]</span></div>
+      <div class="ph"><span class="ph-key">Primary CTA</span><span class="ph-val">[Sign Up / Request Demo]</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div id="panel-about" class="panel">
+<div class="wf">
+
+  <div class="heading-strip">
+    <span class="hs-text">About Us + Careers template</span>
+    <span class="hs-sub">Two logical sections on one page or split into /about and /about/careers</span>
+  </div>
+
+  <div class="divider-label">— About Us —</div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Header banner</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Eyebrow</span><span class="ph-val">"About maxRVU"</span></div>
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[Company identity statement — 1 line]</span></div>
+      <div class="ph"><span class="ph-key">Subtext</span><span class="ph-val">[1–2 sentences on what the company does and for whom]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Company overview</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Founded</span><span class="ph-val">[Year] · [Location]</span></div>
+      <div class="ph"><span class="ph-key">Summary</span><span class="ph-val">[2–3 sentences: who we are, what we build, who we serve]</span></div>
+      <div class="ph"><span class="ph-key">Scale stats</span><span class="ph-val">[# providers] · [# specialties] · [# states / locations served]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Mission / vision</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Mission</span><span class="ph-val">[1-sentence mission statement]</span></div>
+      <div class="ph"><span class="ph-key">Vision</span><span class="ph-val">[1-sentence vision statement]</span></div>
+      <div class="ph"><span class="ph-key">Values</span><span class="ph-val">[Value 1] · [Value 2] · [Value 3] · [Value 4]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Why we're different</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Differentiator 1</span><span class="ph-val">[Claim] · [1-line supporting evidence]</span></div>
+      <div class="ph"><span class="ph-key">Differentiator 2</span><span class="ph-val">[Claim] · [1-line supporting evidence]</span></div>
+      <div class="ph"><span class="ph-key">Differentiator 3</span><span class="ph-val">[Claim] · [1-line supporting evidence]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block optional">
+    <div class="sb-head"><span class="sb-label">Leadership / team</span><span class="opt-tag">Optional</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Person 1</span><span class="ph-val">[Name] · [Title] · [1-line bio] · [Photo]</span></div>
+      <div class="ph"><span class="ph-key">Person 2</span><span class="ph-val">[Name] · [Title] · [1-line bio] · [Photo]</span></div>
+      <div class="ph"><span class="ph-key">Person 3</span><span class="ph-val">[Name] · [Title] · [1-line bio] · [Photo]</span></div>
+      <div class="note">Include only if headshots and accurate bios are available. Skip or use team photo otherwise.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">CTA</span><span class="cta-tag">Conversion</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[Closing hook — brand voice]</span></div>
+      <div class="ph"><span class="ph-key">Primary CTA</span><span class="ph-val">[Contact Us]</span></div>
+      <div class="ph"><span class="ph-key">Secondary CTA</span><span class="ph-val">[View Careers]</span></div>
+    </div>
+  </div>
+
+  <div class="divider-label">— Careers section (/about/careers) —</div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Why work here</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[e.g. "Build the future of healthcare tech"]</span></div>
+      <div class="ph"><span class="ph-key">Subtext</span><span class="ph-val">[2 sentences on culture, mission, and impact]</span></div>
+      <div class="ph"><span class="ph-key">Perk 1</span><span class="ph-val">[Perk label] · [1-line description]</span></div>
+      <div class="ph"><span class="ph-key">Perk 2</span><span class="ph-val">[Perk label] · [1-line description]</span></div>
+      <div class="ph"><span class="ph-key">Perk 3</span><span class="ph-val">[Perk label] · [1-line description]</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Open roles</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Role 1</span><span class="ph-val">[Job title] · [Department] · [Location / Remote] → [Apply link]</span></div>
+      <div class="ph"><span class="ph-key">Role 2</span><span class="ph-val">[Job title] · [Department] · [Location / Remote] → [Apply link]</span></div>
+      <div class="ph"><span class="ph-key">Role 3</span><span class="ph-val">[Job title] · [Department] · [Location / Remote] → [Apply link]</span></div>
+      <div class="note">If no open roles: show "No current openings — send your resume to [email]" fallback.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="sb-head"><span class="sb-label">Careers CTA</span><span class="cta-tag">Conversion</span></div>
+    <div class="sb-body">
+      <div class="ph"><span class="ph-key">Headline</span><span class="ph-val">[e.g. "Don't see your role? We'd still love to hear from you."]</span></div>
+      <div class="ph"><span class="ph-key">CTA</span><span class="ph-val">[Apply Now / Send Resume]</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  document.querySelector('[onclick="show(\''+id+'\')"]').classList.add('active');
+}
+</script>
